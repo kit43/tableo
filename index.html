@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr-CA">
+  <head>
+    <meta charset="UTF-8" />
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>TABLÉO – Épicerie en ligne pour familles en Ontario</title>
+    <meta
+      name="description"
+      content="TABLÉO simplifie les repas des familles en Ontario : 12 produits essentiels vérifiés, prix transparents, livraison planifiée et idées recettes pour les boîtes à lunch."
+    />
+    <meta name="theme-color" content="#2F5D50" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_CA" />
+    <meta property="og:site_name" content="TABLÉO" />
+    <meta property="og:title" content="TABLÉO – Simplifier vos repas. Rapprocher vos familles." />
+    <meta
+      property="og:description"
+      content="Épicerie en ligne et accompagnement alimentaire pour les familles en Ontario. Produits essentiels vérifiés, formats familiaux et zéro frais caché."
+    />
+    <meta property="og:image" content="https://tableo.ca/logo_tableo.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="32x32" href="ico_tableo-32.png" />
+    <link rel="icon" type="image/png" sizes="256x256" href="ico_tableo.png" />
+    <link rel="apple-touch-icon" href="ico_tableo-180.png" />
+    <script>
+      // Le build multi-fichiers nécessite un serveur HTTP. En ouverture locale
+      // (double-clic), on bascule automatiquement vers la version autonome.
+      if (
+        window.location.protocol === 'file:' &&
+        !/standalone\.html$/i.test(window.location.pathname)
+      ) {
+        const currentPath = window.location.pathname;
+        const directory = currentPath.replace(/[^/]*$/, '');
+        window.location.replace(directory + 'standalone.html' + window.location.hash);
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Veuillez activer JavaScript pour utiliser la démo TABLÉO.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

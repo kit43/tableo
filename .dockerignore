@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-standalone
+.env
+.env.*
+!.env.example
+connect_pooling.txt
+*.log
+.git
+.vscode

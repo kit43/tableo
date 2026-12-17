@@ -1,0 +1,13 @@
+Options -Indexes
+
+# Aucun script exécutable dans le dossier des images.
+RemoveHandler .php .phtml .phar .cgi .pl
+RemoveType .php .phtml .phar
+<FilesMatch "\.(php|phtml|phar|cgi|pl|py|sh)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Cache-Control "public, max-age=31536000, immutable"
+</IfModule>
