@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import { eq } from 'drizzle-orm';
-import { auth } from '../server/auth';
+import { getAuth } from '../server/auth';
 import { getDb } from './client';
 import { authUsers } from './schema';
 
@@ -27,7 +27,7 @@ const main = async () => {
     .limit(1);
 
   if (!existing) {
-    await auth.api.signUpEmail({
+    await getAuth().api.signUpEmail({
       body: {
         email,
         password,

@@ -3,7 +3,7 @@ import { createHmac } from 'node:crypto';
 import { Hono, type MiddlewareHandler } from 'hono';
 import { cors } from 'hono/cors';
 import { getDb } from '../db/client';
-import { auth } from './auth';
+import { getAuth } from './auth';
 import {
   announcementTranslations,
   announcements,
@@ -63,8 +63,10 @@ const readLocale = (value: string | undefined): Locale =>
 const today = () => new Date().toISOString().slice(0, 10);
 
 const requireAdmin: MiddlewareHandler = async (c, next) => {
-  const session = await auth.api.getSession({ headers: c.req.raw.headers });
-  if (!session || session.user.role !== 'admin') {
+  const session = await getAuth().api.getSession({
+    headers: c.req.raw.headers,
+  });
+  if (!session || (session.user as { role?: string }).role !== 'admin') {
     return c.json({ error: 'forbidden' }, 403);
   }
   await next();
@@ -96,14 +98,24 @@ app.get('/api/health', (c) =>
     ok: true,
     service: 'tableo-api',
     phase: 'read-only',
+    env: {
+      database: Boolean(process.env.DATABASE_URL),
+      authSecret: Boolean(process.env.BETTER_AUTH_SECRET),
+      authUrl: Boolean(process.env.BETTER_AUTH_URL),
+      siteOrigins: Boolean(process.env.SITE_ORIGINS),
+      uploadSecret: Boolean(process.env.UPLOAD_SECRET),
+      uploadEndpoint: Boolean(process.env.UPLOAD_PUBLIC_ENDPOINT),
+    },
     timestamp: new Date().toISOString(),
   })
 );
 
-app.on(['GET', 'POST'], '/api/auth/*', (c) => auth.handler(c.req.raw));
+app.on(['GET', 'POST'], '/api/auth/*', (c) => getAuth().handler(c.req.raw));
 
 app.get('/api/me', async (c) => {
-  const session = await auth.api.getSession({ headers: c.req.raw.headers });
+  const session = await getAuth().api.getSession({
+    headers: c.req.raw.headers,
+  });
   return c.json({
     user: session?.user ?? null,
     session: session?.session ?? null,
@@ -111,8 +123,10 @@ app.get('/api/me', async (c) => {
 });
 
 app.get('/api/admin/session', async (c) => {
-  const session = await auth.api.getSession({ headers: c.req.raw.headers });
-  if (!session || session.user.role !== 'admin') {
+  const session = await getAuth().api.getSession({
+    headers: c.req.raw.headers,
+  });
+  if (!session || (session.user as { role?: string }).role !== 'admin') {
     return c.json({ error: 'forbidden' }, 403);
   }
   return c.json({
